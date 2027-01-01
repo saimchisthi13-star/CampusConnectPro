@@ -6,9 +6,16 @@ public abstract class User {
     private final String username;
 
     public User(String id, String name, String username) {
-        this.id = id;
-        this.name = name;
-        this.username = username;
+        this.id = requireText(id, "ID");
+        this.name = requireText(name, "Name");
+        this.username = requireText(username, "Username");
+    }
+
+    protected static String requireText(String value, String field) {
+        if (value == null || value.trim().length() == 0) {
+            throw new IllegalArgumentException(field + " cannot be empty.");
+        }
+        return value.trim();
     }
 
     public String getId() {
@@ -24,7 +31,11 @@ public abstract class User {
     }
 
     public boolean setName(String name) {
-        this.name = name;
+        if (name == null || name.trim().length() == 0) {
+            System.out.println("Name cannot be empty.");
+            return false;
+        }
+        this.name = name.trim();
         return true;
     }
 
