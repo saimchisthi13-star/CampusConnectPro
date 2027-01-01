@@ -1,0 +1,11 @@
+# IntelliJ and generated files
+.idea/
+*.iml
+out/
+build/
+*.class
+
+# Local application data and settings
+data/
+*.dat
+.env
