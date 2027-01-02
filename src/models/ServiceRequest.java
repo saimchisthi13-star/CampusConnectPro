@@ -1,0 +1,47 @@
+package models;
+
+public abstract class ServiceRequest {
+    private final String requestId;
+    private final Student student;
+    private String status;
+
+    public ServiceRequest(String requestId, Student student) {
+        this.requestId = requireText(requestId, "Request ID");
+        if (student == null) {
+            throw new IllegalArgumentException("Student is required.");
+        }
+        this.student = student;
+        this.status = "Pending";
+    }
+
+    protected static String requireText(String value, String field) {
+        if (value == null || value.trim().length() == 0) {
+            throw new IllegalArgumentException(field + " cannot be empty.");
+        }
+        return value.trim();
+    }
+
+    public String getRequestId() {
+        return requestId;
+    }
+
+    public Student getStudent() {
+        return student;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    protected boolean moveStatus(String expected, String next) {
+        if (status.equals(expected)) {
+            status = next;
+            return true;
+        }
+        return false;
+    }
+
+    public abstract String getType();
+
+    public abstract boolean processRequest();
+}
