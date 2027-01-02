@@ -41,6 +41,31 @@ public abstract class ServiceRequest {
         return false;
     }
 
+    public abstract RequestDetails getDetails();
+
+    public String getTitle() {
+        return getDetails().getTitle();
+    }
+
+    public String getDescription() {
+        return getDetails().getDescription();
+    }
+
+    public boolean isFinished() {
+        return status.equals("Resolved") || status.equals("Completed")
+                || status.equals("Returned");
+    }
+
+    public static int processRequests(ServiceRequest[] requests) {
+        int count = 0;
+        for (ServiceRequest request : requests) {
+            if (request.processRequest()) {
+                count++;
+            }
+        }
+        return count;
+    }
+
     public abstract String getType();
 
     public abstract boolean processRequest();
