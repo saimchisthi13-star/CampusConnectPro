@@ -1,6 +1,8 @@
 package models;
 
 public class LabBooking extends ServiceRequest {
+    private static final long serialVersionUID = 1L;
+
     private final RequestDetails details;
     private final String labName;
     private final String bookingDate;

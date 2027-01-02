@@ -1,6 +1,10 @@
 package models;
 
-public class RequestDetails {
+import java.io.Serializable;
+
+public class RequestDetails implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private final String title;
     private final String description;
 

@@ -1,6 +1,8 @@
 package models;
 
 public class Student extends User {
+    private static final long serialVersionUID = 1L;
+
     private String department;
     private String email;
 

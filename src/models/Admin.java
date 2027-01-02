@@ -1,6 +1,8 @@
 package models;
 
 public class Admin extends User {
+    private static final long serialVersionUID = 1L;
+
     private final String office;
 
     public Admin(String id, String name, String username, String office) {

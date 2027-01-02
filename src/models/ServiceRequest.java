@@ -1,6 +1,10 @@
 package models;
 
-public abstract class ServiceRequest {
+import java.io.Serializable;
+
+public abstract class ServiceRequest implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private final String requestId;
     private final Student student;
     private String status;
