@@ -28,4 +28,17 @@ public class FileManager {
             output.writeObject(data);
         }
     }
+
+    public CampusData load() throws IOException, ClassNotFoundException {
+        if (!file.exists()) {
+            return new CampusData();
+        }
+        try (ObjectInputStream input = new ObjectInputStream(new FileInputStream(file))) {
+            Object stored = input.readObject();
+            if (!(stored instanceof CampusData)) {
+                throw new IOException("Invalid campus data file.");
+            }
+            return (CampusData) stored;
+        }
+    }
 }
